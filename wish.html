@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      transition: background-color 0.5s ease-in-out;
+      overflow: hidden;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      width: 90%;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .main-message {
+      font-size: 2.8em;
+      color: #f74d6c;
+      margin-bottom: 10px;
+    }
+
+    .sub-message {
+      font-size: 1.3em;
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .action-button {
+      background-color: #f74d6c;
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      margin: 10px;
+      border-radius: 50px;
+      font-size: 1.1em;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease, transform 0.1s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .action-button:hover {
+      background-color: #e53c5b;
+      transform: translateY(-2px);
+    }
+
+    .blue-btn {
+      background-color: #3b5998;
+    }
+
+    .blue-btn:hover {
+      background-color: #2d4373;
+    }
+
+    .no-btn {
+      background-color: #999;
+    }
+
+    .no-btn:hover {
+      background-color: #888;
+    }
+
+    .hidden {
+      display: none !important;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    body.lights-on {
+      background-color: #1a237e;
+      color: white;
+    }
+
+    body.lights-on .main-message,
+    body.lights-on .sub-message,
+    body.lights-on .container {
+      color: white;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Balloons */
+    #balloonContainer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: floatUp var(--duration) ease-in-out infinite;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--color));
+    }
+
+    .balloon:before {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: var(--color);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .balloon:after {
+      content: "";
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      width: 2px;
+      height: 100px;
+      background: #aaa;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Letter Page */
+    #letterPage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #ffe0b2;
+      padding: 50px 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      z-index: 100;
+      text-align: left;
+      animation: fadeIn 1s;
+    }
+
+    .letter-content {
+      background-color: rgb(255, 255, 255);
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      line-height: 1.8;
+      font-size: 1.1em;
+      position: relative;
+      color: #333;
+    }
+
+    .letter-content h2 {
+      color: #d32f2f;
+      border-bottom: 3px solid #f74d6c;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    .signature {
+      margin-top: 30px;
+      text-align: right;
+      font-style: italic;
+      color: #444;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Sparkles */
+    @keyframes sparkle-dance {
+      0%,100% { opacity: 0.3; transform: translate(0, 0) scale(0.8); }
+      50% { opacity: 1; transform: translate(var(--x2), var(--y2)) scale(1.2); }
+    }
+
+    .sparkle {
+      position: absolute;
+      opacity: 0.5;
+      background-color: gold;
+      border-radius: 50%;
+      animation: sparkle-dance 3s infinite;
+    }
+
+    @media (max-width: 768px) {
+      .letter-content { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkle-container" id="sparkleBg"></div>
+  <div id="balloonContainer"></div>
+
+  <div class="container" id="mainScreen">
+    <h1 class="main-message">🎉 Happy Birthday Mehwa Ji! 🎂</h1>
+    <p class="sub-message">I made this special page for you!</p>
+
+    <div class="step-box show">
+      <p style="font-size: 1.4em;">Do you wanna see what I made??</p>
+      <button class="action-button" id="startBtn">Yes!</button>
+      <button class="action-button no-btn">No</button>
+    </div>
+
+    <div id="birthdayItems" class="hidden">
+      <div class="action-button-container">
+        <button class="action-button pink-btn" onclick="playMusic()">Play Music</button>
+        <button class="action-button blue-btn" onclick="toggleLights()">Lights On</button>
+        <button class="action-button pink-btn" onclick="toggleDecorations()">Decorate</button>
+        <button class="action-button pink-btn" onclick="openLetterPage()">Read My Message</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="letterPage" class="hidden">
+    <div class="letter-content">
+      <h2>My Dearest Mehwa Ji, Happy Birthday!</h2>
+      <p>
+        I just want to take a moment to say how truly grateful I am that you came into my life.
+        Even though we met online, your presence feels so real and meaningful. You’ve brought
+        positivity, laughter, and comfort in ways I didn’t expect — and for that, I’ll always be thankful.
+      </p>
+      <p>
+        I pray that Allah (SWT) blesses you with endless happiness, success, and peace.
+        May He guide you on every path you take, protect you from every hardship,
+        and fill your heart with light and love. (AMEEN)🌙✨
+      </p>
+      <p>
+        You deserve all the beautiful things this world has to offer.
+        Never stop dreaming, smiling, and believing in yourself.🌷
+      </p>
+      <div class="signature">
+        Lots of Love,<br />
+        <b>COCO ❤️</b>
+      </div>
+
+      <button class="action-button blue-btn" style="margin-top: 30px;" onclick="closeLetterPage()">
+        Go Back to Party
+      </button>
+    </div>
+  </div>
+
+  <!-- ✨ Romantic Pop Music (Free, JB-style) -->
+  <audio id="birthdaySong" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/02/23/audio_9db26308b2.mp3?filename=pop-dreams-136357.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const balloonColors = ["#ff4d6d", "#f9c74f", "#90be6d", "#577590", "#f3722c"];
+
+    function createBalloon() {
+      const container = document.getElementById("balloonContainer");
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 90 + 5 + "vw";
+      balloon.style.setProperty("--color", balloonColors[Math.floor(Math.random() * balloonColors.length)]);
+      balloon.style.setProperty("--duration", 5 + Math.random() * 4 + "s");
+      container.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 10000);
+    }
+
+    let balloonInterval = null;
+
+    function toggleDecorations() {
+      const btn = document.querySelector('[onclick="toggleDecorations()"]');
+      if (btn.textContent === "Decorate") {
+        btn.textContent = "Stop Balloons";
+        balloonInterval = setInterval(createBalloon, 500);
+      } else {
+        btn.textContent = "Decorate";
+        clearInterval(balloonInterval);
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", function () {
+      document.querySelector(".step-box").classList.add("hidden");
+      document.getElementById("birthdayItems").classList.remove("hidden");
+      document.querySelector(".main-message").textContent = "Time to celebrate!";
+    });
+
+    function toggleLights() {
+      document.body.classList.toggle("lights-on");
+      const lightBtn = document.querySelector('[onclick="toggleLights()"]');
+      lightBtn.textContent = document.body.classList.contains("lights-on") ? "Lights Off" : "Lights On";
+    }
+
+    function openLetterPage() {
+      document.getElementById("mainScreen").classList.add("hidden");
+      document.getElementById("letterPage").classList.remove("hidden");
+      document.getElementById("birthdaySong").pause();
+      document.querySelector('[onclick="playMusic()"]').textContent = "Play Music";
+    }
+
+    function closeLetterPage() {
+      document.getElementById("letterPage").classList.add("hidden");
+      document.getElementById("mainScreen").classList.remove("hidden");
+    }
+
+    function playMusic() {
+      const song = document.getElementById("birthdaySong");
+      const btn = document.querySelector('[onclick="playMusic()"]');
+      if (song.paused) {
+        song.play();
+        btn.textContent = "Stop Music";
+      } else {
+        song.pause();
+        btn.textContent = "Play Music";
+      }
+    }
+
+    document.querySelector(".no-btn").addEventListener("click", function () {
+      document.querySelector(".main-message").textContent = "Oh! That's okay. Maybe next time!";
+      document.querySelector(".sub-message").classList.add("hidden");
+      document.querySelector(".step-box").classList.add("hidden");
+    });
+
+    // Sparkle animation
+    const sparkleBg = document.getElementById("sparkleBg");
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("sparkle");
+      sparkleBg.appendChild(sparkle);
+      const size = Math.random() * 8 + 4 + "px";
+      sparkle.style.width = size;
+      sparkle.style.height = size;
+      sparkle.style.left = Math.random() * 100 + "%";
+      sparkle.style.top = Math.random() * 100 + "%";
+      sparkle.style.setProperty("--x2", Math.random() * 200 - 100 + "px");
+      sparkle.style.setProperty("--y2", Math.random() * 200 - 100 + "px");
+      sparkle.addEventListener("animationend", () => sparkle.remove());
+    }
+    setInterval(createSparkle, 500);
+  </script>
+</body>
+</html>
